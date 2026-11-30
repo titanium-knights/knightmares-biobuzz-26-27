@@ -1,4 +1,4 @@
-#### Ctrl
+#### Control
 
 - bl 2
 - fl 0
@@ -6,15 +6,17 @@
 - fr 1
 
 - pinpoint i2c 0
-- color sensor i2c1
+- col_sens i2c1
 
-- r_flower_bar s0
+- flower_bar s0
 - gate s1
 
 
 
-#### Expn
+#### Expansion
 
-- in 0
+- nec_shooter 0
 - pol_shooter 1
-- nec_shooter 2
+- in 2
+
+

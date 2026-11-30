@@ -35,20 +35,31 @@ public class Teleop extends OpMode {
 
         telemetry.addLine(String.format("modifier = %B", doModifier));
 
-        if (gamepad1.right_trigger_pressed) subsystemManager.shooters.shootBoth();
-        else subsystemManager.shooters.stopBoth();
+//        if (gamepad1.right_trigger_pressed) subsystemManager.shooters.shootBoth();
+//        else subsystemManager.shooters.stopBoth();
 
-        if (gamepad1.left_trigger_pressed) {
-            subsystemManager.intake.intakeRun();
-        } else if (gamepad1.left_bumper) {
-            subsystemManager.intake.intakeReversed();
-        } else {
-            subsystemManager.intake.intakeStop();
-        }
+        if (gamepad1.right_trigger_pressed) subsystemManager.shooters.shootLarge();
+        else subsystemManager.shooters.stopLarge();
 
-        if (gamepad1.rightTriggerWasPressed()) subsystemManager.scoreMacro.start();
-        if (gamepad1.rightTriggerWasReleased()) subsystemManager.scoreMacro.stop();
-        subsystemManager.scoreMacro.update();
+        if (gamepad1.left_trigger_pressed) subsystemManager.shooters.shootSmall();
+        else subsystemManager.shooters.stopSmall();
+
+        if (gamepad1.x) subsystemManager.intake.intakeRun();
+        else subsystemManager.intake.intakeStop();
+
+
+
+//        if (gamepad1.left_trigger_pressed) {
+//            subsystemManager.intake.intakeRun();
+//        } else if (gamepad1.left_bumper) {
+//            subsystemManager.intake.intakeReversed();
+//        } else {
+//            subsystemManager.intake.intakeStop();
+//        }
+
+//        if (gamepad1.rightTriggerWasPressed()) subsystemManager.scoreMacro.start();
+//        if (gamepad1.rightTriggerWasReleased()) subsystemManager.scoreMacro.stop();
+//        subsystemManager.scoreMacro.update();
 
 
         telemetry.update();

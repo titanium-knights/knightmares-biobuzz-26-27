@@ -63,6 +63,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     }
 
     fun shootBoth() {
+        telemetry.addLine("Shooting both!")
         shootSmall()
         shootLarge()
     }
