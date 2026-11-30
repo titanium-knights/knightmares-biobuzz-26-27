@@ -6,7 +6,7 @@
 - fr 1
 
 - pinpoint i2c 0
-- col_sens i2c1
+- col_sens i2c 1
 
 - flower_bar s0
 - gate s1
