@@ -7,12 +7,15 @@
 - \+ Ivy and Export it
 - TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/pedro
 
+*NEW: Create Bezier Curve with "Control Point" button in Pedro Visualizer!!!!!!
+
 ### Tuning for PedroPathing
 
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java
 
 - https://pedropathing.com/docs/pathing/tuning/localization/two-wheel
 - **Auto Tune:** http://192.168.43.1:10158/
+- **Good Video:** https://youtu.be/YSukggRAsm4
 
 ### Time Based _For first comp_
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/timebased
@@ -29,6 +32,13 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/AutonMethods.kt
 
 ## Definitions - CONFIG**
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/utilities/CONFIG.java
+
+## Sorting balls using cam + detector
+[BallDeterminer.java](subsystems/BallDeterminer.java)
+- **_In HSV:_** [HSV Converter](https://colordesigner.io/convert/hsvtorgb
+- **HSV** - a color format (like RGB)
+  - Hue/Saturation/Value
+- Line 50 is where the program determines color out of blue, red, yellow
 
 ## Controlling the bot
 
