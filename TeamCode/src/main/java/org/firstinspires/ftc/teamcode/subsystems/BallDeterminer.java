@@ -7,7 +7,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+
+import java.util.Arrays;
 
 public class BallDeterminer {
 
@@ -32,26 +35,31 @@ public class BallDeterminer {
     private final int SATURATION = 1;
     private final int ALPHA = 2;
 
+    public static Telemetry telemetry;
 
 
-    public BallDeterminer(HardwareMap hmap) {
+    public BallDeterminer(HardwareMap hmap, Telemetry telemetry) {
         this.colorSensor = hmap.get(NormalizedColorSensor.class, "col_sens");
         this.colorSensor.setGain(gain);
+        BallDeterminer.telemetry = telemetry;
+
     }
 
     public BallColor getColor() {
         NormalizedRGBA colors = colorSensor.getNormalizedColors();
         Color.colorToHSV(colors.toColor(), hsvValues);
 
-        if ((((DistanceSensor) colorSensor).getDistance(DistanceUnit.CM)) > 6) {
+        if ((((DistanceSensor) colorSensor).getDistance(DistanceUnit.CM)) > 15) {
             return BallColor.None;
         }
 
+        telemetry.addLine(Arrays.toString(hsvValues));
+
         if (hsvValues[HUE] < 27 || 344 < hsvValues[HUE]) {
             return BallColor.Red;
-        } else if (181 < hsvValues[HUE] && hsvValues[HUE] < 274) {
+        } else if (160 < hsvValues[HUE] && hsvValues[HUE] < 274) {
             return BallColor.Blue;
-        } else if (34 <= hsvValues[HUE] && hsvValues[HUE] > 80) {
+        } else if (34 <= hsvValues[HUE] && hsvValues[HUE] < 80) {
             return BallColor.Yellow;
         } else {
             return BallColor.None;

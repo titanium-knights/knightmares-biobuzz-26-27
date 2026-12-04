@@ -8,8 +8,8 @@
 - pinpoint i2c 0
 - col_sens i2c 1
 
-- flower_bar s0
-- gate s1
+- flower_bar_r s0
+- sort s1
 
 
 
@@ -18,5 +18,7 @@
 - nec_shooter 0
 - pol_shooter 1
 - in 2
+
+- flower_bar_l s0
 
 
