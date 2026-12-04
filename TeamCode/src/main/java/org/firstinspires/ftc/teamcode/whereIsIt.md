@@ -30,6 +30,13 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/AutonMethods.kt
 ## Definitions - CONFIG**
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/utilities/CONFIG.java
 
+## Sorting balls using cam + detector
+[BallDeterminer.java](subsystems/BallDeterminer.java)
+- **_In HSV:_** [HSV Converter](https://colordesigner.io/convert/hsvtorgb
+- **HSV** - a color format (like RGB)
+  - Hue/Saturation/Value
+- Line 50 is where the program determines color out of blue, red, yellow
+
 ## Controlling the bot
 
 ### Controling bot: teleop.java
