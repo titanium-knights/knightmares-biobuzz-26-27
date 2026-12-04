@@ -13,6 +13,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java
 
 - https://pedropathing.com/docs/pathing/tuning/localization/two-wheel
 - **Auto Tune:** http://192.168.43.1:10158/
+- **Good Video:** https://youtu.be/YSukggRAsm4
 
 ### Time Based _For first comp_
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/timebased
