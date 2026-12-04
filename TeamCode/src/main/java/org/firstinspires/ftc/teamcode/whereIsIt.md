@@ -7,6 +7,8 @@
 - \+ Ivy and Export it
 - TeamCode/src/main/java/org/firstinspires/ftc/teamcode/auton/pedro
 
+*NEW: Create Bezier Curve with "Control Point" button in Pedro Visualizer!!!!!!
+
 ### Tuning for PedroPathing
 
 TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java
