@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager;
@@ -46,6 +47,28 @@ public class Teleop extends OpMode {
             shootSpeed += 100;
         if (gamepad1.dpadLeftWasPressed())
             shootSpeed -= 100;
+
+
+        PIDFCoefficients smallPIDFNew = subsystemManager.shooters.getSmallPIDFNew();
+        PIDFCoefficients smallPIDFOriginal = subsystemManager.shooters.getSmallPIDFOriginal();
+        PIDFCoefficients largePIDFNew = subsystemManager.shooters.getLargePIDFNew();
+        PIDFCoefficients largePIDFOriginal = subsystemManager.shooters.getLargePIDFOriginal();
+
+        telemetry.addLine("---- small ----");
+        telemetry.addLine("   old      new");
+        telemetry.addLine(String.format(Locale.ENGLISH, "P: %.04f | %.04f", smallPIDFOriginal.p, smallPIDFNew.p));
+        telemetry.addLine(String.format(Locale.ENGLISH, "I: %.04f | %.04f", smallPIDFOriginal.i, smallPIDFNew.i));
+        telemetry.addLine(String.format(Locale.ENGLISH, "D: %.04f | %.04f", smallPIDFOriginal.d, smallPIDFNew.d));
+        telemetry.addLine(String.format(Locale.ENGLISH, "F: %.04f | %.04f", smallPIDFOriginal.f, smallPIDFNew.f));
+
+
+        telemetry.addLine("---- large ----");
+        telemetry.addLine("   old      new");
+        telemetry.addLine(String.format(Locale.ENGLISH, "P: %.04f | %.04f", largePIDFOriginal.p, largePIDFNew.p));
+        telemetry.addLine(String.format(Locale.ENGLISH, "I: %.04f | %.04f", largePIDFOriginal.i, largePIDFNew.i));
+        telemetry.addLine(String.format(Locale.ENGLISH, "D: %.04f | %.04f", largePIDFOriginal.d, largePIDFNew.d));
+        telemetry.addLine(String.format(Locale.ENGLISH, "F: %.04f | %.04f", largePIDFOriginal.f, largePIDFNew.f));
+
 
         telemetry.addLine("shot sped = " + shootSpeed);
 

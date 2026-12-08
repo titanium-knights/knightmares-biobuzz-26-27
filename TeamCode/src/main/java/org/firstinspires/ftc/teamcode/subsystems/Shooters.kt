@@ -3,13 +3,21 @@ package org.firstinspires.ftc.teamcode.subsystems
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorEx
 import com.qualcomm.robotcore.hardware.HardwareMap
+import com.qualcomm.robotcore.hardware.PIDCoefficients
+import com.qualcomm.robotcore.hardware.PIDFCoefficients
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.teamcode.config.Config
 
+
 class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     private var smallShooter: DcMotorEx = hmap.get(DcMotorEx::class.java, Config.SMALL_SHOOTER)
     private var largeShooter: DcMotorEx = hmap.get(DcMotorEx::class.java, Config.LARGE_SHOOTER)
+
+    var smallPIDFOriginal: PIDFCoefficients
+    var smallPIDFNew: PIDFCoefficients
+    var largePIDFOriginal: PIDFCoefficients
+    var largePIDFNew: PIDFCoefficients
 
     init {
         smallShooter.direction = Config.SMALL_SHOOTER_DIRECTION
@@ -17,10 +25,19 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         smallShooter.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         smallShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
+        smallPIDFOriginal = smallShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
+        smallPIDFNew = PIDFCoefficients(0.0,0.0,0.0,0.0) // TODO: Change values to fit.
+        smallShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDFNew)
+
+
         largeShooter.direction = Config.LARGE_SHOOTER_DIRECTION
         largeShooter.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
         largeShooter.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         largeShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        largePIDFOriginal = largeShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
+        largePIDFNew = PIDFCoefficients(0.0,0.0,0.0,0.0) // TODO: Change values to fit.
+        largeShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, largePIDFNew)
     }
 
     companion object {
