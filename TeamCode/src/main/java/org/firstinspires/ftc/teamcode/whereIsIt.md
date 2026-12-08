@@ -48,11 +48,14 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/utilities/CONFIG.java
 
 ### Connecting to Robot
 
-1. Connect to WIFI
+1. Gradle Sync
+2. Gradle Build
+---
+3. Connect to WIFI
 - 15887-RC
 - FTCTitaniumA15887!
 
-2. Connect to host IP
+4. Connect to host IP
 - `adb connect 192.168.43.1`
 - Should appear in devices list in Android Studio
 
