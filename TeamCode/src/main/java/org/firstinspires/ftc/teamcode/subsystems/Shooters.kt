@@ -26,7 +26,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         smallShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
         smallPIDFOriginal = smallShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
-        smallPIDFNew = PIDFCoefficients(0.0,0.0,0.0,0.0) // TODO: Change values to fit.
+        smallPIDFNew = PIDFCoefficients(14.0, 3.0, 1.0,0.0) // TODO: Change values to fit.
         smallShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDFNew)
 
 
@@ -36,7 +36,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         largeShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
         largePIDFOriginal = largeShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
-        largePIDFNew = PIDFCoefficients(0.0,0.0,0.0,0.0) // TODO: Change values to fit.
+        largePIDFNew = PIDFCoefficients(14.0, 3.0, 1.0,0.0) // TODO: Change values to fit.
         largeShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, largePIDFNew)
     }
 
