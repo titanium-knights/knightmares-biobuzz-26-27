@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.config.Config;
 import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager;
 
@@ -12,10 +13,9 @@ import java.util.Locale;
 @TeleOp(name = "TeleOp")
 public class Teleop extends OpMode {
 
-    double driveDirectionModifier = 1.0;
     double driveSpeedModifier = 1.0;
 
-    int shootSpeed;
+    double shootSpeed = Config.SMALL_SHOOTER_RPM;
 
     private SubsystemManager subsystemManager;
 
@@ -30,19 +30,20 @@ public class Teleop extends OpMode {
     @Override
     public void loop() {
         subsystemManager.drive.move(
-            gamepad1.left_stick_x * (driveDirectionModifier * driveSpeedModifier),
-            -gamepad1.left_stick_y * (driveDirectionModifier * driveSpeedModifier), // negated bc y value is opposite on the stick
-            gamepad1.right_stick_x * (driveDirectionModifier * driveSpeedModifier)
+            gamepad1.left_stick_x * driveSpeedModifier,
+            -gamepad1.left_stick_y * driveSpeedModifier, // negated bc y value is opposite on the stick
+            gamepad1.right_stick_x * driveSpeedModifier
         );
-
-        if (gamepad1.rightBumperWasPressed())
-            driveDirectionModifier *= -1;
 
         if (gamepad1.dpadUpWasPressed())
             driveSpeedModifier = 1.0;
         if (gamepad1.dpadDownWasPressed())
             driveSpeedModifier = 0.5;
+        telemetry.addLine(String.format(Locale.ENGLISH, "modifier = %f", driveSpeedModifier));
 
+
+//        ====================================== TUNING STUFF ======================================
+/*
         if (gamepad1.dpadRightWasPressed())
             shootSpeed += 100;
         if (gamepad1.dpadLeftWasPressed())
@@ -72,19 +73,26 @@ public class Teleop extends OpMode {
 
         telemetry.addLine("shot sped = " + shootSpeed);
 
+        if (gamepad2.dpadUpWasPressed())
+            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() + 0.5);
+        if (gamepad2.dpadDownWasPressed())
+            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() - 0.5);
 
-        telemetry.addLine(String.format(Locale.ENGLISH, "modifier = %f", (driveDirectionModifier * driveSpeedModifier)));
+        if (gamepad2.dpadRightWasPressed())
+            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() + 0.5);
+        if (gamepad2.dpadLeftWasPressed())
+            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() - 0.5);
 
-//        if (gamepad1.right_trigger_pressed) subsystemManager.shooters.shootBoth();
-//        else subsystemManager.shooters.stopBoth();
+        if (gamepad2.yWasPressed())
+            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() + 0.5);
+        if (gamepad2.aWasPressed())
+            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() - 0.5);
+*/
 
-        if (gamepad1.right_trigger_pressed) subsystemManager.shooters.shootLarge(shootSpeed);
-        else subsystemManager.shooters.stopLarge();
-
-        if (gamepad1.left_trigger_pressed) subsystemManager.shooters.shootSmall(shootSpeed);
+        if (gamepad1.left_trigger_pressed) subsystemManager.shooters.shootSmall();
         else subsystemManager.shooters.stopSmall();
 
-        if (gamepad1.x) subsystemManager.intake.intakeRun();
+        if (gamepad1.right_trigger_pressed) subsystemManager.intake.intakeRun();
         else subsystemManager.intake.intakeStop();
 
         BallDeterminer.BallType ball = subsystemManager.ballDeterminer.determine();
@@ -99,20 +107,6 @@ public class Teleop extends OpMode {
 
         if (gamepad1.aWasPressed())
             subsystemManager.flowerPlunger.toggle();
-
-
-
-//        if (gamepad1.left_trigger_pressed) {
-//            subsystemManager.intake.intakeRun();
-//        } else if (gamepad1.left_bumper) {
-//            subsystemManager.intake.intakeReversed();
-//        } else {
-//            subsystemManager.intake.intakeStop();
-//        }
-
-//        if (gamepad1.rightTriggerWasPressed()) subsystemManager.scoreMacro.start();
-//        if (gamepad1.rightTriggerWasReleased()) subsystemManager.scoreMacro.stop();
-//        subsystemManager.scoreMacro.update();
 
         telemetry.update();
     }

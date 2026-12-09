@@ -19,6 +19,28 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     var largePIDFOriginal: PIDFCoefficients
     var largePIDFNew: PIDFCoefficients
 
+    // TODO: Tune values
+    var smallP: Double = 16.0
+        set(value) {
+            field = value
+            updateSmallPIDF()
+        }
+    var smallI: Double = 8.5
+        set(value) {
+            field = value
+            updateSmallPIDF()
+        }
+    var smallD: Double = 12.5
+        set(value) {
+            field = value
+            updateSmallPIDF()
+        }
+    var smallF: Double = 0.0
+        set(value) {
+            field = value
+            updateSmallPIDF()
+        }
+
     init {
         smallShooter.direction = Config.SMALL_SHOOTER_DIRECTION
         smallShooter.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
@@ -26,7 +48,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         smallShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
         smallPIDFOriginal = smallShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
-        smallPIDFNew = PIDFCoefficients(14.0, 3.0, 1.0,0.0) // TODO: Change values to fit.
+        smallPIDFNew = PIDFCoefficients(smallP, smallI, smallD, smallF)
         smallShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDFNew)
 
 
@@ -88,6 +110,11 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     fun stopBoth() {
         stopSmall()
         stopLarge()
+    }
+
+    private fun updateSmallPIDF() {
+        smallPIDFNew = PIDFCoefficients(smallP, smallI, smallD, smallF)
+        smallShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDFNew)
     }
 
     private fun telem(telemetry: Telemetry, label: String, shooter: DcMotorEx) {

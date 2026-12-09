@@ -33,7 +33,7 @@ public class Config {
 
   public static final String GATE_SERVO = "gate"; // idk
 
-  public static final double SMALL_SHOOTER_RPM = 4550.0; // TODO
+  public static final double SMALL_SHOOTER_RPM = 3500.0;
   public static final double LARGE_SHOOTER_RPM = 4150.0; // TODO
 
   public static final double SALS_X_CONSTANT = 6.7;
