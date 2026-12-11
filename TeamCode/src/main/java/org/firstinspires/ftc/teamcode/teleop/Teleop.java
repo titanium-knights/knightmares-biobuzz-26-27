@@ -43,7 +43,7 @@ public class Teleop extends OpMode {
 
 
 //        ====================================== TUNING STUFF ======================================
-/*
+
         if (gamepad1.dpadRightWasPressed())
             shootSpeed += 100;
         if (gamepad1.dpadLeftWasPressed())
@@ -74,20 +74,25 @@ public class Teleop extends OpMode {
         telemetry.addLine("shot sped = " + shootSpeed);
 
         if (gamepad2.dpadUpWasPressed())
-            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() + 0.5);
+            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() + 0.25);
         if (gamepad2.dpadDownWasPressed())
-            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() - 0.5);
+            subsystemManager.shooters.setSmallP(subsystemManager.shooters.getSmallP() - 0.25);
 
         if (gamepad2.dpadRightWasPressed())
-            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() + 0.5);
+            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() + 0.25);
         if (gamepad2.dpadLeftWasPressed())
-            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() - 0.5);
+            subsystemManager.shooters.setSmallD(subsystemManager.shooters.getSmallD() - 0.25);
 
         if (gamepad2.yWasPressed())
-            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() + 0.5);
+            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() + 0.25);
         if (gamepad2.aWasPressed())
-            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() - 0.5);
-*/
+            subsystemManager.shooters.setSmallI(subsystemManager.shooters.getSmallI() - 0.25);
+
+        if (gamepad2.bWasPressed())
+            subsystemManager.shooters.setSmallF(subsystemManager.shooters.getSmallF() + 0.25);
+        if (gamepad2.xWasPressed())
+            subsystemManager.shooters.setSmallF(subsystemManager.shooters.getSmallF() - 0.25);
+
 
         if (gamepad1.left_trigger_pressed) subsystemManager.shooters.shootSmall();
         else subsystemManager.shooters.stopSmall();
