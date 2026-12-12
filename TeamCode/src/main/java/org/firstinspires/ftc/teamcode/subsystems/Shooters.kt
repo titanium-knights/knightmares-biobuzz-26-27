@@ -18,12 +18,12 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     var smallPIDFNew: PIDFCoefficients
 
     // TODO: Tune values
-    var smallP: Double = 49.75
+    var smallP: Double = 54.5
         set(value) {
             field = value
             updateSmallPIDF()
         }
-    var smallI: Double = 0.75
+    var smallI: Double = 0.9
         set(value) {
             field = value
             updateSmallPIDF()
