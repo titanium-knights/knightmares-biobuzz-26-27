@@ -96,22 +96,22 @@ public class Teleop extends OpMode {
 
         if (gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed) {
           subsystemManager.intake.intakeRun();
-        } else if (gamepad2.right_bumper) {
+        } else if (gamepad1.right_bumper || gamepad2.right_bumper) {
             subsystemManager.intake.intakeReversed();
         } else subsystemManager.intake.intakeStop();
 
 //        BallDeterminer.BallType ball = subsystemManager.ballDeterminer.determine();
 
-//        if (gamepad1.b || gamepad2.b) {
-//            subsystemManager.ballSorter.pushPollen();
-//        } else {
-//            subsystemManager.ballSorter.routePollen();
-//        }
+        if (gamepad1.b || gamepad2.b) {
+            subsystemManager.ballSorter.pushPollen();
+        } else {
+            subsystemManager.ballSorter.stopPollen();
+        }
 
         if (gamepad1.aWasPressed() || gamepad2.aWasPressed())
             subsystemManager.flowerPlunger.toggle();
 
-        telemetry.update();
+
     }
 }
 

@@ -39,14 +39,12 @@ class ScoreMacro(
                 State.SPINNING_UP -> {
                     shooters.shootSmall()
                     if (timer.seconds() >= SPIN_UP_TIME_SEC) {
-                        intake.intakeRun()
                         gates.routePollen()
                         state = State.SHOOTING
                     }
                 }
                 State.SHOOTING -> {
                     shooters.shootSmall()
-                    intake.intakeRun()
                     gates.routePollen()
                 }
             }
@@ -54,15 +52,11 @@ class ScoreMacro(
             when (state) {
                 State.SPINNING_UP, State.SHOOTING -> {
                     shooters.shootSmall()
-                    intake.intakeRun()
-                    gates.pushPollen()
                     timer.reset()
                     state = State.PUSHING
                 }
                 State.PUSHING -> {
                     shooters.shootSmall()
-                    intake.intakeRun()
-                    gates.pushPollen()
                     if (timer.seconds() >= PUSH_TIME_SEC) {
                         gates.stopPollen()
                         state = State.IDLE
@@ -70,7 +64,6 @@ class ScoreMacro(
                 }
                 State.IDLE -> {
                     shooters.stopSmall()
-                    intake.intakeStop()
                     gates.stopPollen()
                 }
             }

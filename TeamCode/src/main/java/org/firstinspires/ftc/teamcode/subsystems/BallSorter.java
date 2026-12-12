@@ -5,9 +5,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class BallSorter {
 //    private final double CENTER = 0.475;
-    private final double CENTER = 0.475;
+    private final double CENTER = 0.5;
     private final double NECTAR = 0.32;
-    private final double POLLEN = 0.9;
+    private final double POLLEN = 0.675;
     private final Servo sorter;
 
     public BallSorter(HardwareMap hmap) {
