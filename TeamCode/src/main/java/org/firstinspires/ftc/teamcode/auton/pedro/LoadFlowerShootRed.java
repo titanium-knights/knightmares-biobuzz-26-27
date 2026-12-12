@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.auton.pedro;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,15 +9,15 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-@Autonomous(name = "RedLoadFlowerShoot", group = "Autonomous")
-public class RedLoadFlowerShoot extends LinearOpMode {
+
+@Autonomous(name = "LoadFlowerShootRed", group = "Autonomous")
+public class LoadFlowerShootRed extends LinearOpMode {
 
     private Follower follower;
 
@@ -29,16 +28,16 @@ public class RedLoadFlowerShoot extends LinearOpMode {
     private final Pose goToPositionIntake1 = poseFactory.of(31.9401, 7.9333, 180);
     private final Pose goIntake1 = poseFactory.of(7.8801, 7.93, 180);
     private final Pose goLineUpForSideSwitchStart = poseFactory.of(7.8801, 7.93, 180);
-    private final Pose goLineUpForSideSwitch = poseFactory.of(56.3659, 35.1927, 270);
+    private final Pose goLineUpForSideSwitch = poseFactory.of(57.6267, 35, 270);
     private final Pose driveUnderBasket = poseFactory.of(60.4193, 133.3952, 270);
-    private final Pose prepareToShoot2 = poseFactory.of(57.1309, 119.2083, 270);
-    private final Pose displaceToGoFlowerStart = poseFactory.of(57.1309, 119.2083, 270);
+    private final Pose prepareToShoot2 = poseFactory.of(57.63, 109, 270);
+    private final Pose displaceToGoFlowerStart = poseFactory.of(57.63, 109, 270);
     private final Pose displaceToGoFlower = poseFactory.of(48.446, 119.6315, 0);
-    private final Pose goIntakeFromFlower = poseFactory.of(48, 130, 90);
+    private final Pose goIntakeFromFlower = poseFactory.of(48, 129.3696, 90);
     private final Pose goToPositionShoot3 = poseFactory.of(51.9447, 120.6871, 90);
     private final Pose prepareToShoot3Start = poseFactory.of(51.9447, 120.6871, 90);
-    private final Pose prepareToShoot3 = poseFactory.of(60.42, 133.4, 270);
-    private final Pose park = poseFactory.of(9.8656, 106.6773, 0);
+    private final Pose prepareToShoot3 = poseFactory.of(60.1048, 129.7751, 270);
+    private final Pose park = poseFactory.of(7.5015, 115.8184, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
