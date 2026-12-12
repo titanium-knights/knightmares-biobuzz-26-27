@@ -18,8 +18,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "ShootOneSide", group = "Autonomous")
-public class ShootOneSide extends LinearOpMode {
+@Autonomous(name = "v2", group = "Autonomous")
+public class v2 extends LinearOpMode {
 
     private Follower follower;
 
@@ -27,15 +27,15 @@ public class ShootOneSide extends LinearOpMode {
 
     private final Pose start = poseFactory.of(55.7924, 8.7267, 90);
     private final Pose prepareToShoot1 = poseFactory.of(56, 13, 90);
-    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.0752, 180);
-    private final Pose goIntake1 = poseFactory.of(8.9183, 9.072, 180);
-    private final Pose goLineUpForSideSwitchStart = poseFactory.of(8.9183, 9.072, 180);
-    private final Pose goLineUpForSideSwitch = poseFactory.of(61.4679, 13.7179, 90);
-    private final Pose goLineUpForSideSwitchControl1 = poseFactory.of(21.2821, 26.1614, 0);
-    private final Pose point5 = poseFactory.of(55.7924, 8.7267, 90);
-    private final Pose point6Start = poseFactory.of(55.7924, 8.7267, 90);
-    private final Pose point6 = poseFactory.of(10.0172, 93.8596, 0);
-    private final Pose point6Control1 = poseFactory.of(19.4106, 18.2237, 0);
+    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.9, 180);
+    private final Pose goIntake1 = poseFactory.of(8.9183, 9.9, 180);
+    private final Pose goBackToShootStart = poseFactory.of(8.9183, 9.9, 180);
+    private final Pose goBackToShoot = poseFactory.of(54, 14.8211, 90);
+    private final Pose goBackToShootControl1 = poseFactory.of(21.2821, 26.1614, 0);
+    private final Pose lineUpToPark = poseFactory.of(55.7924, 8.7267, 90);
+    private final Pose parkStart = poseFactory.of(55.7924, 8.7267, 90);
+    private final Pose park = poseFactory.of(10.1748, 95.9085, 0);
+    private final Pose parkControl1 = poseFactory.of(19.4106, 18.2237, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -43,9 +43,9 @@ public class ShootOneSide extends LinearOpMode {
                 follow(follower, prepareToShoot1()),
                 follow(follower, goToPositionIntake1()),
                 follow(follower, goIntake1()),
-                follow(follower, goLineUpForSideSwitch()),
-                follow(follower, path5()),
-                follow(follower, path6())
+                follow(follower, goBackToShoot()),
+                follow(follower, lineUpToPark()),
+                follow(follower, park())
         );
     }
 
@@ -88,15 +88,15 @@ public class ShootOneSide extends LinearOpMode {
         return Paths.line(goToPositionIntake1, goIntake1).constant(goIntake1);
     }
 
-    public Path goLineUpForSideSwitch() {
-        return Paths.curve(goLineUpForSideSwitchStart, goLineUpForSideSwitchControl1, goLineUpForSideSwitch).linear(goLineUpForSideSwitchStart, goLineUpForSideSwitch);
+    public Path goBackToShoot() {
+        return Paths.curve(goBackToShootStart, goBackToShootControl1, goBackToShoot).linear(goBackToShootStart, goBackToShoot);
     }
 
-    public Path path5() {
-        return Paths.line(goLineUpForSideSwitch, point5).constant(point5);
+    public Path lineUpToPark() {
+        return Paths.line(goBackToShoot, lineUpToPark).constant(lineUpToPark);
     }
 
-    public Path path6() {
-        return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
+    public Path park() {
+        return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
     }
 }
