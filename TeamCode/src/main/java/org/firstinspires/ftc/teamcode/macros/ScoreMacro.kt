@@ -1,38 +1,22 @@
 //package org.firstinspires.ftc.teamcode.macros
 //
+//import android.R
 //import com.qualcomm.robotcore.hardware.HardwareMap
 //import com.qualcomm.robotcore.util.ElapsedTime
 //import org.firstinspires.ftc.robotcore.external.Telemetry
 //import org.firstinspires.ftc.teamcode.config.Config
-//import org.firstinspires.ftc.teamcode.subsystems.ShooterGates
+//import org.firstinspires.ftc.teamcode.subsystems.BallSorter
 //import org.firstinspires.ftc.teamcode.subsystems.Shooters
 //
 //class ScoreMacro(
-//    hmap: HardwareMap,
 //    private val telemetry: Telemetry,
 //    private val shooters: Shooters,
-//    private val gates: ShooterGates
+//    private val gates: BallSorter
 //) {
 //    private var state = State.STOPPED
-//    private var avgSmallRPM = 0.0
-//    private var avgLargeRPM = 0.0
-//    private var smallRPMS = arrayOf(
-//        0.0,
-//        0.0,
-//        0.0,
-//        0.0,
-//        0.0,
-//    )
-//    private var largeRPMS = arrayOf(
-//        0.0,
-//        0.0,
-//        0.0,
-//        0.0,
-//        0.0,
-//    )
 //
 //    private enum class State {
-//        IDLE, STOPPED, SPIN_UP, SPINNING_UP, FEEDING,
+//
 //    }
 //
 //    private val runtime = ElapsedTime()
@@ -44,51 +28,12 @@
 //        state = State.SPIN_UP
 //    }
 //
-//    fun update() {
-////        when (state) {
-////            State.IDLE -> {
-////                telemetry.addLine("STOPPING SHOOTING")
-////            }
-////            State.SPINNING_UP -> {
-////                telemetry.addLine("SPINNING UP")
-////
-////                if (doneSpinningUp()) {
-////                    gates.openBoth()
-////                }
-////            }
-////            State.FEEDING -> {
-////                telemetry.addLine("FEEDING SHOOTERS")
-////
-////                state = State.STOPPED
-////            }
-////            State.STOPPED -> {
-////                telemetry.addLine("STOPPING SHOOTING")
-////                shooters.stopBoth()
-////                gates.closeBoth()
-////                state = State.IDLE
-////            }
-////        }
-//        if (state == State.SPIN_UP) {
-//            shooters.shootBoth()
-//
-//            state = State.SPINNING_UP
-//        }
-//        if (state == State.SPINNING_UP) {
-//            if (doneSpinningUp()) {
-//                state = State.FEEDING
+//    fun update(pressed: R.bool) {
+//        when (state) {
+//            State.IDLE -> {
+//                telemetry.addLine("STOPPING SHOOTING")
 //            }
 //        }
-//        if (state == State.FEEDING) {
-//            gates.openBoth()
-//            state = State.IDLE
-//        }
-//        if (state == State.STOPPED) {
-//            gates.closeBoth()
-//            shooters.stopBoth()
-//        }
-//        telemetry.addData("s_avg", avgSmallRPM)
-//        telemetry.addData("l_avg", avgLargeRPM)
-//        telemetry.addData("state", state)
 //    }
 //
 //    fun stop() {

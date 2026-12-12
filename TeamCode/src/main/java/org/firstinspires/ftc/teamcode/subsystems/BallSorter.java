@@ -32,4 +32,7 @@ public class BallSorter {
     public void pushPollen() {
         sorter.setPosition(0);
     }
+    public void stopPollen() {
+        sorter.setPosition(CENTER);
+    }
 }

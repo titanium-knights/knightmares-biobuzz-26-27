@@ -88,7 +88,7 @@ open class AutonMethods : OpMode() {
     }
 
     fun boomShakaLaka() {
-        subsystemManager!!.shooters.shootBoth()
+        subsystemManager!!.shooters.shootSmall()
 
         var iterCounter = 0
         var avgSmallRPM = 0
@@ -100,13 +100,13 @@ open class AutonMethods : OpMode() {
 
             counter++
         }
-        subsystemManager!!.shooters.stopBoth()
+        subsystemManager!!.shooters.stopSmall()
     }
 
     fun stopShakaLaka() {
 
 
-        subsystemManager!!.shooters.shootBoth()
+        subsystemManager!!.shooters.shootSmall()
     }
 
 

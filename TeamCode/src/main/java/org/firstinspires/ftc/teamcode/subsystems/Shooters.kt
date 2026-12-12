@@ -16,26 +16,24 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
 
     var smallPIDFOriginal: PIDFCoefficients
     var smallPIDFNew: PIDFCoefficients
-    var largePIDFOriginal: PIDFCoefficients
-    var largePIDFNew: PIDFCoefficients
 
     // TODO: Tune values
-    var smallP: Double = 16.0
+    var smallP: Double = 49.75
         set(value) {
             field = value
             updateSmallPIDF()
         }
-    var smallI: Double = 8.5
+    var smallI: Double = 0.75
         set(value) {
             field = value
             updateSmallPIDF()
         }
-    var smallD: Double = 12.5
+    var smallD: Double = 10.0
         set(value) {
             field = value
             updateSmallPIDF()
         }
-    var smallF: Double = 0.0
+    var smallF: Double = 9.5
         set(value) {
             field = value
             updateSmallPIDF()
@@ -50,16 +48,6 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         smallPIDFOriginal = smallShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
         smallPIDFNew = PIDFCoefficients(smallP, smallI, smallD, smallF)
         smallShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, smallPIDFNew)
-
-
-        largeShooter.direction = Config.LARGE_SHOOTER_DIRECTION
-        largeShooter.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
-        largeShooter.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
-        largeShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
-
-        largePIDFOriginal = largeShooter.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER)
-        largePIDFNew = PIDFCoefficients(14.0, 3.0, 1.0,0.0) // TODO: Change values to fit.
-        largeShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, largePIDFNew)
     }
 
     companion object {
@@ -89,27 +77,6 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
 
     fun stopSmall() {
         smallShooter.velocity = 0.0
-    }
-
-    @JvmOverloads
-    fun shootLarge(targetRPM: Double = Config.LARGE_SHOOTER_RPM) {
-        largeShooter.velocity = rpmToTicks(targetRPM)
-        telem(telemetry, "largeShooter", largeShooter)
-    }
-
-    fun stopLarge() {
-        largeShooter.velocity = 0.0
-    }
-
-    fun shootBoth() {
-        telemetry.addLine("Shooting both!")
-        shootSmall()
-        shootLarge()
-    }
-
-    fun stopBoth() {
-        stopSmall()
-        stopLarge()
     }
 
     private fun updateSmallPIDF() {

@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.config.Config;
+//import org.firstinspires.ftc.teamcode.macros.ScoreMacro;
 import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager;
 
@@ -18,10 +19,12 @@ public class Teleop extends OpMode {
     double shootSpeed = Config.SMALL_SHOOTER_RPM;
 
     private SubsystemManager subsystemManager;
+//    private ScoreMacro scoreMacro;
 
     @Override
     public void init() {
         subsystemManager = new SubsystemManager(hardwareMap, telemetry);
+//        scoreMacro = new ScoreMacro(telemetry, subsystemManager.shooters, subsystemManager.ballSorter);
 
         telemetry.addLine("67");
         telemetry.update();
@@ -43,17 +46,14 @@ public class Teleop extends OpMode {
 
 
 //        ====================================== TUNING STUFF ======================================
-
+/*
         if (gamepad1.dpadRightWasPressed())
             shootSpeed += 100;
         if (gamepad1.dpadLeftWasPressed())
             shootSpeed -= 100;
 
-
         PIDFCoefficients smallPIDFNew = subsystemManager.shooters.getSmallPIDFNew();
         PIDFCoefficients smallPIDFOriginal = subsystemManager.shooters.getSmallPIDFOriginal();
-        PIDFCoefficients largePIDFNew = subsystemManager.shooters.getLargePIDFNew();
-        PIDFCoefficients largePIDFOriginal = subsystemManager.shooters.getLargePIDFOriginal();
 
         telemetry.addLine("---- small ----");
         telemetry.addLine("   old      new");
@@ -61,15 +61,6 @@ public class Teleop extends OpMode {
         telemetry.addLine(String.format(Locale.ENGLISH, "I: %.04f | %.04f", smallPIDFOriginal.i, smallPIDFNew.i));
         telemetry.addLine(String.format(Locale.ENGLISH, "D: %.04f | %.04f", smallPIDFOriginal.d, smallPIDFNew.d));
         telemetry.addLine(String.format(Locale.ENGLISH, "F: %.04f | %.04f", smallPIDFOriginal.f, smallPIDFNew.f));
-
-
-        telemetry.addLine("---- large ----");
-        telemetry.addLine("   old      new");
-        telemetry.addLine(String.format(Locale.ENGLISH, "P: %.04f | %.04f", largePIDFOriginal.p, largePIDFNew.p));
-        telemetry.addLine(String.format(Locale.ENGLISH, "I: %.04f | %.04f", largePIDFOriginal.i, largePIDFNew.i));
-        telemetry.addLine(String.format(Locale.ENGLISH, "D: %.04f | %.04f", largePIDFOriginal.d, largePIDFNew.d));
-        telemetry.addLine(String.format(Locale.ENGLISH, "F: %.04f | %.04f", largePIDFOriginal.f, largePIDFNew.f));
-
 
         telemetry.addLine("shot sped = " + shootSpeed);
 
@@ -93,22 +84,29 @@ public class Teleop extends OpMode {
         if (gamepad2.xWasPressed())
             subsystemManager.shooters.setSmallF(subsystemManager.shooters.getSmallF() - 0.25);
 
+*/
+//      ==================================== END OF TUNING STUFF ===================================
 
-        if (gamepad1.left_trigger_pressed) subsystemManager.shooters.shootSmall();
+
+//        scoreMacro.update(gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed);
+        if (gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed) {
+          subsystemManager.shooters.shootSmall();
+        }
         else subsystemManager.shooters.stopSmall();
 
-        if (gamepad1.right_trigger_pressed) subsystemManager.intake.intakeRun();
-        else subsystemManager.intake.intakeStop();
+        if (gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed) {
+          subsystemManager.intake.intakeRun();
+        } else if (gamepad2.right_bumper) {
+            subsystemManager.intake.intakeReversed();
+        } else subsystemManager.intake.intakeStop();
 
-        BallDeterminer.BallType ball = subsystemManager.ballDeterminer.determine();
+//        BallDeterminer.BallType ball = subsystemManager.ballDeterminer.determine();
 
         if (gamepad1.b) {
             subsystemManager.ballSorter.pushPollen();
         } else {
-            subsystemManager.ballSorter.sort(ball);
+            subsystemManager.ballSorter.stopPollen();
         }
-
-        telemetry.addLine(String.valueOf(ball));
 
         if (gamepad1.aWasPressed())
             subsystemManager.flowerPlunger.toggle();
