@@ -104,8 +104,6 @@ public class Teleop extends OpMode {
 
         if (gamepad1.b || gamepad2.b) {
             subsystemManager.ballSorter.pushPollen();
-        } else {
-            subsystemManager.ballSorter.stopPollen();
         }
 
         if (gamepad1.aWasPressed() || gamepad2.aWasPressed())
