@@ -20,13 +20,16 @@ class ScoreMacro(
     }
 
     companion object {
-        private const val SPIN_UP_TIME_SEC = 0.5
+        private const val SPIN_UP_TIME_SEC = 2
         private const val PUSH_TIME_SEC = 0.3
     }
+//
+//    fun start() {
+//
+//    }
 
     fun update(pressed: Boolean) {
         if (pressed) {
-            intake.intakeRun()
             when (state) {
                 State.IDLE, State.PUSHING -> {
                     shooters.shootSmall()
@@ -36,25 +39,29 @@ class ScoreMacro(
                 State.SPINNING_UP -> {
                     shooters.shootSmall()
                     if (timer.seconds() >= SPIN_UP_TIME_SEC) {
+                        intake.intakeRun()
                         gates.routePollen()
                         state = State.SHOOTING
                     }
                 }
                 State.SHOOTING -> {
                     shooters.shootSmall()
+                    intake.intakeRun()
                     gates.routePollen()
                 }
             }
         } else {
             when (state) {
                 State.SPINNING_UP, State.SHOOTING -> {
-                    shooters.stopSmall()
+                    shooters.shootSmall()
+                    intake.intakeRun()
                     gates.pushPollen()
                     timer.reset()
                     state = State.PUSHING
                 }
                 State.PUSHING -> {
-                    shooters.stopSmall()
+                    shooters.shootSmall()
+                    intake.intakeRun()
                     gates.pushPollen()
                     if (timer.seconds() >= PUSH_TIME_SEC) {
                         gates.stopPollen()
@@ -63,6 +70,7 @@ class ScoreMacro(
                 }
                 State.IDLE -> {
                     shooters.stopSmall()
+                    intake.intakeStop()
                     gates.stopPollen()
                 }
             }
