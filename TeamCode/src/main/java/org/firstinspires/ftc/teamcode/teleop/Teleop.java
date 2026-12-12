@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.config.Config;
-//import org.firstinspires.ftc.teamcode.macros.ScoreMacro;
+import org.firstinspires.ftc.teamcode.macros.ScoreMacro;
 import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager;
 
@@ -19,12 +19,12 @@ public class Teleop extends OpMode {
     double shootSpeed = Config.SMALL_SHOOTER_RPM;
 
     private SubsystemManager subsystemManager;
-//    private ScoreMacro scoreMacro;
+    private ScoreMacro scoreMacro;
 
     @Override
     public void init() {
         subsystemManager = new SubsystemManager(hardwareMap, telemetry);
-//        scoreMacro = new ScoreMacro(telemetry, subsystemManager.shooters, subsystemManager.ballSorter);
+        scoreMacro = new ScoreMacro(telemetry, subsystemManager.shooters, subsystemManager.intake, subsystemManager.ballSorter);
 
         telemetry.addLine("67");
         telemetry.update();
@@ -88,11 +88,11 @@ public class Teleop extends OpMode {
 //      ==================================== END OF TUNING STUFF ===================================
 
 
-//        scoreMacro.update(gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed);
-        if (gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed) {
-          subsystemManager.shooters.shootSmall();
-        }
-        else subsystemManager.shooters.stopSmall();
+        scoreMacro.update(gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed);
+//        if (gamepad1.left_trigger_pressed || gamepad2.left_trigger_pressed) {
+//          subsystemManager.shooters.shootSmall();
+//        }
+//        else subsystemManager.shooters.stopSmall();
 
         if (gamepad1.right_trigger_pressed || gamepad2.right_trigger_pressed) {
           subsystemManager.intake.intakeRun();
@@ -102,13 +102,13 @@ public class Teleop extends OpMode {
 
 //        BallDeterminer.BallType ball = subsystemManager.ballDeterminer.determine();
 
-        if (gamepad1.b) {
-            subsystemManager.ballSorter.pushPollen();
-        } else {
-            subsystemManager.ballSorter.stopPollen();
-        }
+//        if (gamepad1.b || gamepad2.b) {
+//            subsystemManager.ballSorter.pushPollen();
+//        } else {
+//            subsystemManager.ballSorter.routePollen();
+//        }
 
-        if (gamepad1.aWasPressed())
+        if (gamepad1.aWasPressed() || gamepad2.aWasPressed())
             subsystemManager.flowerPlunger.toggle();
 
         telemetry.update();

@@ -35,4 +35,7 @@ public class BallSorter {
     public void stopPollen() {
         sorter.setPosition(CENTER);
     }
+    public void routePollen() {
+        sorter.setPosition(POLLEN);
+    }
 }

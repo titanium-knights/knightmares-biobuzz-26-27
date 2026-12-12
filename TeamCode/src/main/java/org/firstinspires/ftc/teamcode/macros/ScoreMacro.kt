@@ -1,75 +1,72 @@
-//package org.firstinspires.ftc.teamcode.macros
-//
-//import android.R
-//import com.qualcomm.robotcore.hardware.HardwareMap
-//import com.qualcomm.robotcore.util.ElapsedTime
-//import org.firstinspires.ftc.robotcore.external.Telemetry
-//import org.firstinspires.ftc.teamcode.config.Config
-//import org.firstinspires.ftc.teamcode.subsystems.BallSorter
-//import org.firstinspires.ftc.teamcode.subsystems.Shooters
-//
-//class ScoreMacro(
-//    private val telemetry: Telemetry,
-//    private val shooters: Shooters,
-//    private val gates: BallSorter
-//) {
-//    private var state = State.STOPPED
-//
-//    private enum class State {
-//
-//    }
-//
-//    private val runtime = ElapsedTime()
-//
-//    companion object
-//
-//    fun start() {
-//        runtime.reset()
-//        state = State.SPIN_UP
-//    }
-//
-//    fun update(pressed: R.bool) {
-//        when (state) {
-//            State.IDLE -> {
-//                telemetry.addLine("STOPPING SHOOTING")
-//            }
-//        }
-//    }
-//
-//    fun stop() {
-//        state = State.STOPPED
-//    }
-//
-//    private fun doneSpinningUp(): Boolean {
-////
-////        avgSmallRPM = smallRPMS.sum() / smallRPMS.size
-////        avgLargeRPM = largeRPMS.sum() / largeRPMS.size
-////
-////        // dont use outdated junk data
-////        smallRPMS.set(0, smallRPMS.get(1))
-////        smallRPMS.set(1, smallRPMS.get(2))
-////        smallRPMS.set(2, smallRPMS.get(3))
-////        smallRPMS.set(3, smallRPMS.get(4))
-////        smallRPMS.set(4, shooters.getSmallRPM())
-////
-////        largeRPMS.set(0, largeRPMS.get(1))
-////        largeRPMS.set(1, largeRPMS.get(2))
-////        largeRPMS.set(2, largeRPMS.get(3))
-////        largeRPMS.set(3, largeRPMS.get(4))
-////        largeRPMS.set(4, shooters.getLargeRPM())
-////
-////        return (avgSmallRPM >= Config.SMALL_SHOOTER_RPM - 100.0
-////            && avgSmallRPM <= Config.SMALL_SHOOTER_RPM + 100.0
-////            && avgLargeRPM >= Config.LARGE_SHOOTER_RPM - 100.0
-////            && avgLargeRPM <= Config.LARGE_SHOOTER_RPM + 100.0
-////        )
-//
-////        return (runtime.seconds() >= 3.0);
-//
-//        return (shooters.getSmallRPM() >= Config.SMALL_SHOOTER_RPM - 100.0
-//            && shooters.getSmallRPM() <= Config.SMALL_SHOOTER_RPM + 100.0
-//            && shooters.getLargeRPM() >= Config.LARGE_SHOOTER_RPM - 100.0
-//            && shooters.getLargeRPM() <= Config.LARGE_SHOOTER_RPM + 100.0
-//        )
-//    }
-//}
+package org.firstinspires.ftc.teamcode.macros
+
+import com.qualcomm.robotcore.util.ElapsedTime
+import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.teamcode.subsystems.BallSorter
+import org.firstinspires.ftc.teamcode.subsystems.Intake
+import org.firstinspires.ftc.teamcode.subsystems.Shooters
+
+class ScoreMacro(
+    private val telemetry: Telemetry,
+    private val shooters: Shooters,
+    private val intake: Intake,
+    private val gates: BallSorter
+) {
+    private var state = State.IDLE
+    private val timer = ElapsedTime()
+
+    private enum class State {
+        IDLE, SPINNING_UP, SHOOTING, PUSHING
+    }
+
+    companion object {
+        private const val SPIN_UP_TIME_SEC = 0.5
+        private const val PUSH_TIME_SEC = 0.3
+    }
+
+    fun update(pressed: Boolean) {
+        if (pressed) {
+            intake.intakeRun()
+            when (state) {
+                State.IDLE, State.PUSHING -> {
+                    shooters.shootSmall()
+                    timer.reset()
+                    state = State.SPINNING_UP
+                }
+                State.SPINNING_UP -> {
+                    shooters.shootSmall()
+                    if (timer.seconds() >= SPIN_UP_TIME_SEC) {
+                        gates.routePollen()
+                        state = State.SHOOTING
+                    }
+                }
+                State.SHOOTING -> {
+                    shooters.shootSmall()
+                    gates.routePollen()
+                }
+            }
+        } else {
+            when (state) {
+                State.SPINNING_UP, State.SHOOTING -> {
+                    shooters.stopSmall()
+                    gates.pushPollen()
+                    timer.reset()
+                    state = State.PUSHING
+                }
+                State.PUSHING -> {
+                    shooters.stopSmall()
+                    gates.pushPollen()
+                    if (timer.seconds() >= PUSH_TIME_SEC) {
+                        gates.stopPollen()
+                        state = State.IDLE
+                    }
+                }
+                State.IDLE -> {
+                    shooters.stopSmall()
+                    gates.stopPollen()
+                }
+            }
+        }
+    }
+}
+

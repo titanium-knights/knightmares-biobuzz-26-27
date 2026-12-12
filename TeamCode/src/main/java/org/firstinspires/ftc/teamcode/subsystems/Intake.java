@@ -29,7 +29,7 @@ public class Intake {
     }
 
     public void intakeReversed() {
-        intake.setPower(-0.7);
+        intake.setPower(-intakePower);
         telemetry.addLine(" intake is reversing");
     }
 }
