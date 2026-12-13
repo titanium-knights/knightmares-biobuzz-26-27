@@ -9,9 +9,11 @@ public class BallSorter {
     private final double NECTAR = 0.32;
     private final double POLLEN = 0.675;
     private final Servo sorter;
-
+    private final Servo gate;
     public BallSorter(HardwareMap hmap) {
         this.sorter = hmap.get(Servo.class, "sort");
+
+        this.gate = hmap.get(Servo.class, "gate");
     }
 
     public void sort(BallDeterminer.BallType ballType) {
@@ -33,9 +35,10 @@ public class BallSorter {
         sorter.setPosition(0);
     }
     public void stopPollen() {
-        sorter.setPosition(CENTER);
+        gate.setPosition(0.5);
     }
     public void routePollen() {
         sorter.setPosition(POLLEN);
+        gate.setPosition(1);
     }
 }

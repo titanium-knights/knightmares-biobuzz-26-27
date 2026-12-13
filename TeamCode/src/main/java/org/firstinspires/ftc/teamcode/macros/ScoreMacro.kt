@@ -20,7 +20,7 @@ class ScoreMacro(
     }
 
     companion object {
-        private const val SPIN_UP_TIME_SEC = 2
+        private const val SPIN_UP_TIME_SEC = 0.75
         private const val PUSH_TIME_SEC = 0.3
     }
 //
