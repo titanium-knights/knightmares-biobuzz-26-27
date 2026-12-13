@@ -4,6 +4,7 @@ import com.pedropathing.ivy.Command
 import com.pedropathing.ivy.behaviors.EndCondition
 import com.pedropathing.ivy.commands.Commands.*
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import org.firstinspires.ftc.teamcode.config.Config
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager
 import java.util.function.BooleanSupplier
 import java.util.function.Consumer
@@ -13,6 +14,11 @@ open class PedroAuton : LinearOpMode() {
 
     @JvmField
     public var runShooter: Command = instant(Runnable { subsystemManager.shooters.shootSmall() })
+
+    @JvmField
+    public var runShooterSlower: Command = instant(Runnable { subsystemManager.shooters.shootSmall(
+        Config.SMALL_SHOOTER_RPM - 20) })
+
     @JvmField
     var runIntake: Command = instant(Runnable { subsystemManager.intake.intakeRun() })
 
@@ -34,6 +40,14 @@ open class PedroAuton : LinearOpMode() {
     @JvmField
     var routePollen: Command = instant(Runnable { subsystemManager.ballSorter.routePollenButKeepGateClosed() })
 
+    @JvmField
+    var flowerBarDown: Command = instant(Runnable { subsystemManager.flowerPlunger.lower() })
+
+    @JvmField
+    var flowerBarUp: Command = instant(Runnable { subsystemManager.flowerPlunger.raise() })
+
+    @JvmField
+    var revIntake: Command = instant(Runnable { subsystemManager.intake.intakeReversed() })
 
 
     override fun runOpMode() {

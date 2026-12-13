@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-13T06:07:14.789Z",
+  "timestamp": "2026-12-13T09:03:28.540Z",
   "startPoint": {
     "x": 61.792018219613595,
     "y": 8.697737184760296,
@@ -130,8 +130,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 59.49285700143634,
-        "y": 26.43500525484451
+        "x": 29.697919363872142,
+        "y": 27.576971505761605
       },
       "controlPoints": [],
       "heading": {
@@ -167,15 +167,15 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 59.97541373473764,
-        "y": 132.68668752004885
+        "x": 30.595736552052383,
+        "y": 123.5509575127121
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "reverse": true,
         "degrees": -90,
-        "startDeg": -90,
+        "startDeg": -55,
         "endDeg": -90,
         "piecewiseHeading": {
           "segments": [
@@ -194,23 +194,30 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mxlfpw5d-tqrtgm",
+      "color": "#59a14f",
+      "name": "TurnToFlower",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 46.92209075635603,
         "y": 107.95137743181101
       },
       "controlPoints": [
         {
-          "x": 59.93719625904159,
-          "y": 113.97722649186258
+          "x": 36.47498055838128,
+          "y": 105.25675693940477
         }
       ],
       "heading": {
         "type": "linear",
         "reverse": true,
         "degrees": 0,
-        "startDeg": -90,
+        "startDeg": -55,
         "endDeg": 90,
         "piecewiseHeading": {
           "segments": [
@@ -226,21 +233,21 @@
             }
           ]
         }
-      },
-      "color": "#59a14f",
+      }
+    },
+    {
+      "id": "line-mxlftrgo-kze9cg",
+      "color": "#edc948",
+      "name": "PickupFromFlower",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "TurnToFlower"
-    },
-    {
       "kind": "atomic",
-      "id": "line-mxlftrgo-kze9cg",
       "endPoint": {
-        "x": 47.18451394152761,
-        "y": 123.18722471446685
+        "x": 46.873068600368406,
+        "y": 129.416131537651
       },
       "controlPoints": [],
       "heading": {
@@ -263,18 +270,18 @@
             }
           ]
         }
-      },
-      "color": "#edc948",
+      }
+    },
+    {
+      "id": "line-mxlfw31j-qi5y1o",
+      "color": "#76b7b2",
+      "name": "",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "PickupFromFlower"
-    },
-    {
       "kind": "atomic",
-      "id": "line-mxlfw31j-qi5y1o",
       "endPoint": {
         "x": 47.05564572951254,
         "y": 108.04461338018632
@@ -283,57 +290,34 @@
       "heading": {
         "type": "tangential",
         "reverse": true
-      },
-      "color": "#76b7b2",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": ""
+      }
     },
     {
-      "kind": "atomic",
       "id": "line-mxlfw8fi-hh9330",
-      "endPoint": {
-        "x": 58.13834509687126,
-        "y": 132.30678149306044
-      },
-      "controlPoints": [
-        {
-          "x": 59.565374943490056,
-          "y": 113.17261316116638
-        }
-      ],
-      "heading": {
-        "type": "tangential",
-        "reverse": true
-      },
       "color": "#9c755f",
+      "name": "",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
-    },
-    {
+      "waitAfterName": "",
       "kind": "atomic",
-      "id": "line-mxlfx0kx-vkuwew",
       "endPoint": {
-        "x": 12.894219128800259,
-        "y": 122.23371417471863
+        "x": 30.834970188580723,
+        "y": 122.96342125828423
       },
       "controlPoints": [
         {
-          "x": 49.76108654498192,
-          "y": 109.4184172976944
+          "x": 36.72604992514816,
+          "y": 104.86740406358751
         }
       ],
       "heading": {
         "type": "linear",
         "reverse": true,
         "degrees": 0,
-        "startDeg": -90,
-        "endDeg": 180,
+        "startDeg": 90,
+        "endDeg": -54,
         "piecewiseHeading": {
           "segments": [
             {
@@ -348,13 +332,49 @@
             }
           ]
         }
-      },
+      }
+    },
+    {
+      "id": "line-mxlfx0kx-vkuwew",
       "color": "#9c755f",
+      "name": "",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 11.959883105322636,
+        "y": 123.58331065307519
+      },
+      "controlPoints": [
+        {
+          "x": 17.47458617814406,
+          "y": 127.27461685748895
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "reverse": true,
+        "degrees": 0,
+        "startDeg": -54,
+        "endDeg": 0,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "shapes": [
