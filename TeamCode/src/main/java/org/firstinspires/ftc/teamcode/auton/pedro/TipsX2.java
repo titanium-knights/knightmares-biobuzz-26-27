@@ -94,9 +94,8 @@ public class TipsX2 extends PedroAuton {
                 follow(follower, goLineUpForSideSwitch()),
                 stopIntake,
 // start moving towards second shooting spot
-                follow(follower, goToShoot()),
                 runShooter,
-                waitMs(2000),
+                follow(follower, goToShoot()),
                 openPollen,
                 waitMs(500),
                 runIntake,
@@ -117,9 +116,8 @@ public class TipsX2 extends PedroAuton {
                 waitMs(2000),
                 follow(follower, path8()),
 //flower bar up (no wait)
-                follow(follower, path9()),
                 runShooter,
-                waitMs(2000),
+                follow(follower, path9()),
                 openPollen,
                 waitMs(500),
                 runIntake,
