@@ -54,21 +54,31 @@ public class TipsX2 extends PedroAuton {
     private final Pose goToPositionIntake1 = poseFactory.of(28.3862, 9.2539, 180);
     private final Pose goIntake1 = poseFactory.of(9.2902, 9.0169, 180);
     private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.2902, 9.0169, 180);
-    private final Pose goLineUpForSideSwitch = poseFactory.of(67.593, 12.7836, 180);
-    private final Pose point5 = poseFactory.of(61.4057, 10.6243, 90);
-    private final Pose point6Start = poseFactory.of(61.4057, 10.6243, 90);
-    private final Pose point6 = poseFactory.of(14.4644, 95.178, 0);
-    private final Pose point6Control1 = poseFactory.of(13.6934, 26.9781, 0);
+    private final Pose goLineUpForSideSwitch = poseFactory.of(59.4929, 26.435, -90);
+    private final Pose goToShootStart = poseFactory.of(59.4929, 26.435, -90);
+    private final Pose goToShoot = poseFactory.of(59.9754, 132.6867, -90);
+    private final Pose turnToFlowerStart = poseFactory.of(59.9754, 132.6867, -90);
+    private final Pose turnToFlower = poseFactory.of(46.9221, 107.9514, 90);
+    private final Pose turnToFlowerControl1 = poseFactory.of(59.9372, 113.9772, 0);
+    private final Pose pickupFromFlower = poseFactory.of(47.1845, 123.1872, 90);
+    private final Pose point8 = poseFactory.of(47.0556, 108.0446, 89.5124);
+    private final Pose point9 = poseFactory.of(58.1383, 132.3068, -85.7348);
+    private final Pose point9Control1 = poseFactory.of(59.5654, 113.1726, 0);
+    private final Pose point10Start = poseFactory.of(58.1383, 132.3068, -90);
+    private final Pose point10 = poseFactory.of(12.8942, 122.2337, 180);
+    private final Pose point10Control1 = poseFactory.of(49.7611, 109.4184, 0);
+
 
     // Autonomous routine
     public Command autoRoutine() {
+//start shooting pollen
         return sequential(
                 runShooter,
                 waitMs(2000),
                 openPollen,
                 waitMs(500),
                 runIntake,
-                waitMs(3000),
+                waitMs(2500),
                 pushPollen,
                 waitMs(500),
                 openPollen,
@@ -76,22 +86,21 @@ public class TipsX2 extends PedroAuton {
                 stopIntake,
                 stopPollen,
                 routePollen,
-
                 runIntake,
-
+//start moving towards 4 pollen
                 follow(follower, prepareToShoot1()),
                 follow(follower, goToPositionIntake1()),
                 follow(follower, goIntake1()),
                 follow(follower, goLineUpForSideSwitch()),
                 stopIntake,
-                follow(follower, path5()),
-
+// start moving towards second shooting spot
+                follow(follower, goToShoot()),
                 runShooter,
-                waitMs(4000),
+                waitMs(2000),
                 openPollen,
                 waitMs(500),
                 runIntake,
-                waitMs(3000),
+                waitMs(2500),
                 pushPollen,
                 waitMs(500),
                 openPollen,
@@ -99,8 +108,33 @@ public class TipsX2 extends PedroAuton {
                 stopIntake,
                 stopPollen,
                 routePollen,
+//pick up pollen from flower
+                follow(follower, turnToFlower()),
+//flower bar down
+                waitMs(500),
+                follow(follower, pickupFromFlower()),
+                runIntake,
+                waitMs(2000),
+                follow(follower, path8()),
+//flower bar up (no wait)
+                follow(follower, path9()),
+                runShooter,
+                waitMs(2000),
+                openPollen,
+                waitMs(500),
+                runIntake,
+                waitMs(2500),
+                pushPollen,
+                waitMs(500),
+                openPollen,
+                stopShooter,
+                stopIntake,
+                stopPollen,
+                routePollen,
+                follow(follower, path10())
 
-                follow(follower, path6())
+
+
         );
     }
 
@@ -148,11 +182,28 @@ public class TipsX2 extends PedroAuton {
         return Paths.line(goLineUpForSideSwitchStart, goLineUpForSideSwitch).linear(goLineUpForSideSwitchStart, goLineUpForSideSwitch);
     }
 
-    public Path path5() {
-        return Paths.line(goLineUpForSideSwitch, point5).constant(point5);
+    public Path goToShoot() {
+        return Paths.line(goToShootStart, goToShoot).linear(goToShootStart, goToShoot);
     }
 
-    public Path path6() {
-        return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
+    public Path turnToFlower() {
+        return Paths.curve(turnToFlowerStart, turnToFlowerControl1, turnToFlower).linear(turnToFlowerStart, turnToFlower);
+    }
+
+    public Path pickupFromFlower() {
+        return Paths.line(turnToFlower, pickupFromFlower).constant(pickupFromFlower);
+    }
+
+    public Path path8() {
+        return Paths.line(pickupFromFlower, point8).reverseTangent();
+    }
+
+    public Path path9() {
+        return Paths.curve(point8, point9Control1, point9).reverseTangent();
+    }
+
+    public Path path10() {
+        return Paths.curve(point10Start, point10Control1, point10).linear(point10Start, point10);
     }
 }
+
