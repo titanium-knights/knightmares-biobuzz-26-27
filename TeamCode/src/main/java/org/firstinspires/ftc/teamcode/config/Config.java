@@ -40,6 +40,11 @@ public class Config {
   public static final double SALS_Y_CONSTANT = 6.7;
   public static final double SALS_TURNING_CONSTANT = 6.7;
 
+  // 18in size x
+  //  size y
+
+
+
   //    public static final String OUTTAKE_LEFT = "out_l";
   //    public static final DcMotorSimple.Direction OUT_L_DIRECTION =
   // DcMotorSimple.Direction.FORWARD;

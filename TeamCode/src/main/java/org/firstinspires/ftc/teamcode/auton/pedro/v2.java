@@ -26,23 +26,45 @@ public class v2 extends PedroAuton {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(61.6882, 8.9054, 90);
+//    private final Pose start = poseFactory.of(61.6882, 8.9054, 90);
+//    private final Pose prepareToShoot1 = poseFactory.of(56, 13, 90);
+//    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.6112, 180);
+//    private final Pose goIntake1 = poseFactory.of(15.0, 14, 180);
+//    private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.9013, 9.072, 180);
+//    private final Pose goLineUpForSideSwitch = poseFactory.of(61.4679, 13.7179, 90);
+//    private final Pose goLineUpForSideSwitchControl1 = poseFactory.of(21.2821, 26.1614, 0);
+//    private final Pose point5 = poseFactory.of(61.5095, 10.7267, 90);
+//    private final Pose point6Start = poseFactory.of(61.5095, 8.7267, 90);
+//    private final Pose point6 = poseFactory.of(9.4812, 104.9367, 0);
+//    private final Pose point6Control1 = poseFactory.of(13.6934, 26.9781, 0);
+
+//    private final Pose start = poseFactory.of(66.879, 3.9222, 90);
+//    private final Pose prepareToShoot1 = poseFactory.of(56, 13, 90);
+//    private final Pose goToPositionIntake1 = poseFactory.of(27.3481, 14.237, 180);
+//    private final Pose goIntake1 = poseFactory.of(13.858, 14.3114, 180);
+//    private final Pose goLineUpForSideSwitchStart = poseFactory.of(13.858, 14.3114, 180);
+//    private final Pose goLineUpForSideSwitch = poseFactory.of(67.593, 12.7836, 90);
+//    private final Pose point5 = poseFactory.of(67.1156, 9.69, 90);
+//    private final Pose point6Start = poseFactory.of(67.1156, 9.69, 90);
+//    private final Pose point6 = poseFactory.of(8.5469, 86.8728, 0);
+//    private final Pose point6Control1 = poseFactory.of(13.6934, 26.9781, 0);
+
+    private final Pose start = poseFactory.of(61.792, 8.6977, 90);
     private final Pose prepareToShoot1 = poseFactory.of(56, 13, 90);
-    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.6112, 180);
-    private final Pose goIntake1 = poseFactory.of(9.9013, 9.072, 180);
-    private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.9013, 9.072, 180);
-    private final Pose goLineUpForSideSwitch = poseFactory.of(61.4679, 13.7179, 90);
-    private final Pose goLineUpForSideSwitchControl1 = poseFactory.of(21.2821, 26.1614, 0);
-    private final Pose point5 = poseFactory.of(61.5095, 8.7267, 90);
-    private final Pose point6Start = poseFactory.of(61.5095, 8.7267, 90);
-    private final Pose point6 = poseFactory.of(10.0172, 93.8596, 0);
-    private final Pose point6Control1 = poseFactory.of(19.4106, 18.2237, 0);
+    private final Pose goToPositionIntake1 = poseFactory.of(28.3862, 9.2539, 180);
+    private final Pose goIntake1 = poseFactory.of(9.2902, 9.0169, 180);
+    private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.2902, 9.0169, 180);
+    private final Pose goLineUpForSideSwitch = poseFactory.of(67.593, 12.7836, 180);
+    private final Pose point5 = poseFactory.of(61.4057, 10.6243, 90);
+    private final Pose point6Start = poseFactory.of(61.4057, 10.6243, 90);
+    private final Pose point6 = poseFactory.of(14.4644, 95.178, 0);
+    private final Pose point6Control1 = poseFactory.of(13.6934, 26.9781, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 runShooter,
-                waitMs(4000),
+                waitMs(2000),
                 openPollen,
                 waitMs(500),
                 runIntake,
@@ -61,6 +83,7 @@ public class v2 extends PedroAuton {
                 follow(follower, goToPositionIntake1()),
                 follow(follower, goIntake1()),
                 follow(follower, goLineUpForSideSwitch()),
+                stopIntake,
                 follow(follower, path5()),
 
                 runShooter,
@@ -122,7 +145,7 @@ public class v2 extends PedroAuton {
     }
 
     public Path goLineUpForSideSwitch() {
-        return Paths.curve(goLineUpForSideSwitchStart, goLineUpForSideSwitchControl1, goLineUpForSideSwitch).linear(goLineUpForSideSwitchStart, goLineUpForSideSwitch);
+        return Paths.line(goLineUpForSideSwitchStart, goLineUpForSideSwitch).linear(goLineUpForSideSwitchStart, goLineUpForSideSwitch);
     }
 
     public Path path5() {

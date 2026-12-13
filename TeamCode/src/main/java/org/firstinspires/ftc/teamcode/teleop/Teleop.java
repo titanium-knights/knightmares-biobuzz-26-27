@@ -1,11 +1,14 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.teamcode.config.Config;
 import org.firstinspires.ftc.teamcode.macros.ScoreMacro;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
 import org.firstinspires.ftc.teamcode.utilities.SubsystemManager;
 
@@ -20,11 +23,19 @@ public class Teleop extends OpMode {
 
     private SubsystemManager subsystemManager;
     private ScoreMacro scoreMacro;
+    private Follower follower;
+
+    // Corner pose for resetting position when driven into the corner (x=0, y=0, heading=0 rad)
+    private static final Pose CORNER_POSE = new Pose(0, 0, 0);
 
     @Override
     public void init() {
         subsystemManager = new SubsystemManager(hardwareMap, telemetry);
         scoreMacro = new ScoreMacro(telemetry, subsystemManager.shooters, subsystemManager.intake, subsystemManager.ballSorter);
+
+        follower = Constants.create(hardwareMap);
+        follower.setPose(CORNER_POSE);
+        follower.update();
 
         telemetry.addLine("67");
         telemetry.update();
@@ -109,7 +120,20 @@ public class Teleop extends OpMode {
         if (gamepad1.aWasPressed() || gamepad2.aWasPressed())
             subsystemManager.flowerPlunger.toggle();
 
+        // Update Pedro Pathing localizer
+        follower.update();
 
+        // When driven into a corner, press X on gamepad1 or gamepad2 to reset pose to the corner
+        if (gamepad1.xWasPressed() || gamepad2.xWasPressed()) {
+            follower.setPose(CORNER_POSE);
+        }
+
+        // Display robot position on telemetry using Pedro's pose
+        Pose pose = follower.pose();
+        telemetry.addData("Pedro X", pose.x());
+        telemetry.addData("Pedro Y", pose.y());
+        telemetry.addData("Pedro Heading (deg)", Math.toDegrees(pose.heading()));
+        telemetry.addData("Pedro Heading (rad)", pose.heading());
     }
 }
 
