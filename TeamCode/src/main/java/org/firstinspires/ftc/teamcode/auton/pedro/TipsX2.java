@@ -98,7 +98,7 @@ public class TipsX2 extends PedroAuton {
 // start moving towards second shooting spot
                 runShooter,
                 follow(follower, goToShoot()),
-//flower bar up
+//flower bar up ig
                 openPollen,
                 waitMs(500),
                 runIntake,
