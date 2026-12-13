@@ -74,7 +74,7 @@ public class TipsX2 extends PedroAuton {
 //start shooting pollen
         return sequential(
                 runShooter,
-                waitMs(2000),
+                waitMs(1500),
                 openPollen,
                 waitMs(500),
                 runIntake,
