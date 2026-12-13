@@ -12,7 +12,6 @@ public class BallSorter {
     private final Servo gate;
     public BallSorter(HardwareMap hmap) {
         this.sorter = hmap.get(Servo.class, "sort");
-
         this.gate = hmap.get(Servo.class, "gate");
     }
 
@@ -34,11 +33,29 @@ public class BallSorter {
     public void pushPollen() {
         sorter.setPosition(0);
     }
+
     public void stopPollen() {
         gate.setPosition(0.5);
     }
+
+    public void openGate() {
+        gate.setPosition(1);
+    }
+
+    public void closeGate() {
+        gate.setPosition(0.5);
+    }
+
+    public void stepAside() {
+        sorter.setPosition(POLLEN);
+    }
+
     public void routePollen() {
         sorter.setPosition(POLLEN);
-        gate.setPosition(1);
+        openGate();
+    }
+
+    public void routePollenButKeepGateClosed() {
+        sorter.setPosition(POLLEN);
     }
 }

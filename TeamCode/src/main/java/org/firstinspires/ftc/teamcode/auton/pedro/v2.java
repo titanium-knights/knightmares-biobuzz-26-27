@@ -16,41 +16,74 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.auton.PedroAuton;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "v2", group = "Autonomous")
-public class v2 extends LinearOpMode {
+public class v2 extends PedroAuton {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(55.7924, 8.7267, 90);
+    private final Pose start = poseFactory.of(61.6882, 8.9054, 90);
     private final Pose prepareToShoot1 = poseFactory.of(56, 13, 90);
-    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.9, 180);
-    private final Pose goIntake1 = poseFactory.of(8.9183, 9.9, 180);
-    private final Pose goBackToShootStart = poseFactory.of(8.9183, 9.9, 180);
-    private final Pose goBackToShoot = poseFactory.of(54, 14.8211, 90);
-    private final Pose goBackToShootControl1 = poseFactory.of(21.2821, 26.1614, 0);
-    private final Pose lineUpToPark = poseFactory.of(55.7924, 8.7267, 90);
-    private final Pose parkStart = poseFactory.of(55.7924, 8.7267, 90);
-    private final Pose park = poseFactory.of(10.1748, 95.9085, 0);
-    private final Pose parkControl1 = poseFactory.of(19.4106, 18.2237, 0);
+    private final Pose goToPositionIntake1 = poseFactory.of(29.9676, 9.6112, 180);
+    private final Pose goIntake1 = poseFactory.of(9.9013, 9.072, 180);
+    private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.9013, 9.072, 180);
+    private final Pose goLineUpForSideSwitch = poseFactory.of(61.4679, 13.7179, 90);
+    private final Pose goLineUpForSideSwitchControl1 = poseFactory.of(21.2821, 26.1614, 0);
+    private final Pose point5 = poseFactory.of(61.5095, 8.7267, 90);
+    private final Pose point6Start = poseFactory.of(61.5095, 8.7267, 90);
+    private final Pose point6 = poseFactory.of(10.0172, 93.8596, 0);
+    private final Pose point6Control1 = poseFactory.of(19.4106, 18.2237, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                runShooter,
+                waitMs(4000),
+                openPollen,
+                waitMs(500),
+                runIntake,
+                waitMs(3000),
+                pushPollen,
+                waitMs(500),
+                openPollen,
+                stopShooter,
+                stopIntake,
+                stopPollen,
+                routePollen,
+
+                runIntake,
+
                 follow(follower, prepareToShoot1()),
                 follow(follower, goToPositionIntake1()),
                 follow(follower, goIntake1()),
-                follow(follower, goBackToShoot()),
-                follow(follower, lineUpToPark()),
-                follow(follower, park())
+                follow(follower, goLineUpForSideSwitch()),
+                follow(follower, path5()),
+
+                runShooter,
+                waitMs(4000),
+                openPollen,
+                waitMs(500),
+                runIntake,
+                waitMs(3000),
+                pushPollen,
+                waitMs(500),
+                openPollen,
+                stopShooter,
+                stopIntake,
+                stopPollen,
+                routePollen,
+
+                follow(follower, path6())
         );
     }
 
     @Override
     public void runOpMode() {
+        super.runOpMode();
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -88,15 +121,15 @@ public class v2 extends LinearOpMode {
         return Paths.line(goToPositionIntake1, goIntake1).constant(goIntake1);
     }
 
-    public Path goBackToShoot() {
-        return Paths.curve(goBackToShootStart, goBackToShootControl1, goBackToShoot).linear(goBackToShootStart, goBackToShoot);
+    public Path goLineUpForSideSwitch() {
+        return Paths.curve(goLineUpForSideSwitchStart, goLineUpForSideSwitchControl1, goLineUpForSideSwitch).linear(goLineUpForSideSwitchStart, goLineUpForSideSwitch);
     }
 
-    public Path lineUpToPark() {
-        return Paths.line(goBackToShoot, lineUpToPark).constant(lineUpToPark);
+    public Path path5() {
+        return Paths.line(goLineUpForSideSwitch, point5).constant(point5);
     }
 
-    public Path park() {
-        return Paths.curve(parkStart, parkControl1, park).linear(parkStart, park);
+    public Path path6() {
+        return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
     }
 }

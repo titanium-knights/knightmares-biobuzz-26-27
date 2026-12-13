@@ -23,7 +23,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
             field = value
             updateSmallPIDF()
         }
-    var smallI: Double = 0.9
+    var smallI: Double = 0.7
         set(value) {
             field = value
             updateSmallPIDF()
