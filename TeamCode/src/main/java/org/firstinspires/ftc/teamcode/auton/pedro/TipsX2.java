@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.auton.PedroAuton;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "v2", group = "Autonomous")
+@Autonomous(name = "TipsX2", group = "Autonomous")
 public class TipsX2 extends PedroAuton {
 
     private Follower follower;
@@ -56,13 +56,14 @@ public class TipsX2 extends PedroAuton {
     private final Pose goLineUpForSideSwitchStart = poseFactory.of(9.2902, 9.0169, 180);
     private final Pose goLineUpForSideSwitch = poseFactory.of(59.4929, 26.435, -90);
     private final Pose goToShootStart = poseFactory.of(59.4929, 26.435, -90);
-    private final Pose goToShoot = poseFactory.of(59.9754, 132.6867, -90);
-    private final Pose turnToFlowerStart = poseFactory.of(59.9754, 132.6867, -90);
+    private final Pose goToShoot = poseFactory.of(58.9999, 132.6867, -100);
+    private final Pose turnToFlowerStart = poseFactory.of(58.9999, 132.6867, -100);
     private final Pose turnToFlower = poseFactory.of(46.9221, 107.9514, 90);
     private final Pose turnToFlowerControl1 = poseFactory.of(59.9372, 113.9772, 0);
-    private final Pose pickupFromFlower = poseFactory.of(47.1845, 123.1872, 90);
-    private final Pose point8 = poseFactory.of(47.0556, 108.0446, 89.5124);
-    private final Pose point9 = poseFactory.of(58.1383, 132.3068, -85.7348);
+    private final Pose pickupFromFlower = poseFactory.of(46.6448, 126.7755, 90);
+    private final Pose point8 = poseFactory.of(47.0556, 108.0446, 91.2566);
+    private final Pose point9Start = poseFactory.of(47.0556, 108.0446, 90);
+    private final Pose point9 = poseFactory.of(58.1383, 132.3068, -95);
     private final Pose point9Control1 = poseFactory.of(59.5654, 113.1726, 0);
     private final Pose point10Start = poseFactory.of(58.1383, 132.3068, -90);
     private final Pose point10 = poseFactory.of(12.8942, 122.2337, 180);
@@ -92,6 +93,7 @@ public class TipsX2 extends PedroAuton {
                 follow(follower, goToPositionIntake1()),
                 follow(follower, goIntake1()),
                 follow(follower, goLineUpForSideSwitch()),
+//flower bar down
                 stopIntake,
 // start moving towards second shooting spot
                 runShooter,
