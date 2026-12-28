@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.subsystems
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorEx
 import com.qualcomm.robotcore.hardware.HardwareMap
-import com.qualcomm.robotcore.hardware.PIDCoefficients
 import com.qualcomm.robotcore.hardware.PIDFCoefficients
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
@@ -11,7 +10,7 @@ import org.firstinspires.ftc.teamcode.config.Config
 
 
 class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
-    private var smallShooter: DcMotorEx = hmap.get(DcMotorEx::class.java, Config.SMALL_SHOOTER)
+    private var smallShooter: DcMotorEx = hmap.get(DcMotorEx::class.java, Config.LOWER_SHOOTER)
     private var largeShooter: DcMotorEx = hmap.get(DcMotorEx::class.java, Config.LARGE_SHOOTER)
 
     var smallPIDFOriginal: PIDFCoefficients
@@ -40,7 +39,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         }
 
     init {
-        smallShooter.direction = Config.SMALL_SHOOTER_DIRECTION
+        smallShooter.direction = Config.LOWER_SHOOTER_DIRECTION
         smallShooter.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
         smallShooter.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         smallShooter.mode = DcMotor.RunMode.RUN_USING_ENCODER
@@ -63,7 +62,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
     }
 
     @JvmOverloads
-    fun shootSmall(targetRPM: Double = Config.SMALL_SHOOTER_RPM) {
+    fun runLower(targetRPM: Double = Config.LOWER_SHOOTER_RPM) {
         smallShooter.velocity = rpmToTicks(targetRPM)
         telem(telemetry, "smallShooter", smallShooter)
     }
@@ -75,7 +74,7 @@ class Shooters(hmap: HardwareMap, private val telemetry: Telemetry) {
         return ticksToRPM(largeShooter.velocity)
     }
 
-    fun stopSmall() {
+    fun stopLower() {
         smallShooter.velocity = 0.0
     }
 

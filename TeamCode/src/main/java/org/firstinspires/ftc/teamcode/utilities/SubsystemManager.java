@@ -2,12 +2,12 @@ package org.firstinspires.ftc.teamcode.utilities;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.subsystems.BallSorter;
+import org.firstinspires.ftc.teamcode.subsystems.ShooterHelpers;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerPlunger;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooters;
 import org.firstinspires.ftc.teamcode.subsystems.SimpleMecanumDrive;
-import org.firstinspires.ftc.teamcode.subsystems.BallDeterminer;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 
 
 /**
@@ -21,17 +21,17 @@ public class SubsystemManager {
     public final SimpleMecanumDrive drive;
     public final Shooters shooters;
     public final Intake intake;
-    public final BallDeterminer ballDeterminer;
-    public final BallSorter ballSorter;
+    public final ShooterHelpers shooterHelpers;
     public final FlowerPlunger flowerPlunger;
+    public final Turret turret;
 
     public SubsystemManager(HardwareMap hmap, Telemetry telemetry) {
         // add util class initializations here
         drive = new SimpleMecanumDrive(hmap, telemetry);
         shooters = new Shooters(hmap, telemetry);
         intake = new Intake(hmap, telemetry);
-        ballDeterminer = new BallDeterminer(hmap, telemetry);
-        ballSorter = new BallSorter(hmap);
+        shooterHelpers = new ShooterHelpers(hmap);
         flowerPlunger = new FlowerPlunger(hmap);
+        turret = new Turret(hmap);
     }
 }

@@ -3,18 +3,19 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.config.Config;
+
 public class FlowerPlunger {
     private boolean down;
 
-    private Servo servoLeft;
+    private Servo servoLeft; // doesn't work
     private Servo servoRight;
 
     public FlowerPlunger(HardwareMap hmap) {
-        this.servoLeft = hmap.get(Servo.class, "flower_bar_l");
-        this.servoRight = hmap.get(Servo.class, "flower_bar_r");
+        this.servoLeft = hmap.get(Servo.class, Config.LEFT_FLOWER_BAR);
+        this.servoRight = hmap.get(Servo.class, Config.RIGHT_FLOWER_BAR);
 
-        this.servoLeft.setPosition(0.75);
-        this.servoRight.setPosition(0.34);
+        raise();
         this.down = false;
     }
 
@@ -29,12 +30,12 @@ public class FlowerPlunger {
     }
 
     public void raise() {
-        servoLeft.setPosition(0.75);
-        servoRight.setPosition(0.34);
+        servoLeft.setPosition(0.60);
+        servoRight.setPosition(0.58);
     }
 
     public void lower() {
         servoLeft.setPosition(0);
-        servoRight.setPosition(0.76);
+        servoRight.setPosition(0.0);
     }
 }

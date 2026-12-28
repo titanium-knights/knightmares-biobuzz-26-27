@@ -6,19 +6,21 @@
 - fr 1
 
 - pinpoint i2c 2
-- col_sens i2c 1
 
 - flower_bar_r s0
-- sort s1
-
+- gate s1
 
 
 #### Expansion
+- intake m0
+- lower_shooter_motor m1
+- upper_shooter_motor m2
+- turret_rotator m3
 
-- nec_shooter 0
-- pol_shooter 1
-- in 2
+- hood_l s0
+- hood_r s1
+- kicker s2
+- flower_bar_l s3
 
-- flower_bar_l s0
-
-
+- col_sens_l i2c 0
+- col_sens_r i2c 1
